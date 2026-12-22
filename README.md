@@ -131,15 +131,4 @@ Training outputs typically include `train_log.jsonl`, run metadata, `run_summary
 
 Training checkpoints, raw rollouts and cluster logs are intentionally excluded from source control. The paper's aggregate evaluation means do not establish paired training-seed differences. Retain the run metadata and software versions when conducting new experiments.
 
-## Paper and citation
-
-Mohammad Rezaei Ravari and Sahar Vahdati, *A Geometry-Regulated Adaptive Policy Optimization for Stable Language Model Alignment*. See [main_revised.tex](main_revised.tex).
-
-```bibtex
-@misc{ravari_vahdati_grapo,
-  title  = {A Geometry-Regulated Adaptive Policy Optimization for Stable Language Model Alignment},
-  author = {Rezaei Ravari, Mohammad and Vahdati, Sahar}
-}
-```
-
 The LaTeX source references TACL style and bibliography files and figures that are not included in this checkout. Supply those assets to build the PDF. No license file is currently included. Confirm the intended license before redistributing the code.
