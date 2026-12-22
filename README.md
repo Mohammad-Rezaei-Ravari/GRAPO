@@ -10,6 +10,40 @@ Compare training curves, evaluation metrics, and configurations across experimen
 
 Research code for reinforcement learning with verifiable rewards (RLVR). The project implements reference-anchored policy objectives, optional curvature feedback, distributed training through Hugging Face TRL, and evaluation for mathematical reasoning and Python code generation.
 
+## View the experiment dashboard locally
+
+The dashboard works with the bundled data, including training curves, evaluation
+metrics, and configuration summaries. You need Python 3.11 or 3.12 and internet
+access to install the dependencies. No GPU, model checkpoints, or cloud account
+are required.
+
+Download and extract the repository ZIP from the review page. Open a terminal
+in the extracted repository root, then follow the commands for your system.
+
+**Windows PowerShell**
+
+```powershell
+cd experiment-dashboard\deploy
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false
+```
+
+**macOS or Linux**
+
+```bash
+cd experiment-dashboard/deploy
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false
+```
+
+Open `http://localhost:8501` in your browser if it does not open automatically.
+Use **Groups** and the seed selectors to choose runs, then switch between
+**Training**, **Evaluation**, and **Configuration**. Press `Ctrl+C` in the
+terminal to stop the server. If port 8501 is busy, choose another port in the
+command and use that port in the browser address.
+
 ## Method
 
 GRAPO uses group-relative advantages from sampled completions. For a valid token, let `x = log πθ(token|prefix) − log πref(token|prefix)`, let `A` be the detached completion advantage, and let `c > 0` be curvature. The reference is frozen in the paper protocol.
