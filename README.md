@@ -38,7 +38,8 @@ python3 -m venv .venv
 .venv/bin/python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --browser.gatherUsageStats false
 ```
 
-Open `http://localhost:8501` in your browser if it does not open automatically.
+If the browser does not open automatically, enter `localhost:8501` in its
+address bar. Use HTTP if your browser asks for a protocol.
 Use **Groups** and the seed selectors to choose runs, then switch between
 **Training**, **Evaluation**, and **Configuration**. Press `Ctrl+C` in the
 terminal to stop the server. If port 8501 is busy, choose another port in the
