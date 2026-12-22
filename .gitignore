@@ -1,0 +1,47 @@
+# Local environments and credentials
+/archive/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python and tools
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Training and evaluation outputs
+stdo_trl_runs/
+stdo_trl_runs.zip
+exported_models/
+eval_results/
+analysis_out/
+logs/
+wandb/
+checkpoint-*/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.jsonl
+*.out
+*.err
+*.tex
+
+# Local working copies and unsanitized launcher
+/scripts/run_slurm.sh
+/scripts/submit_stage copy.sh
+/stdo_trl/losses/stdo_core copy.py
+
+# Editors and OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

@@ -1,0 +1,1 @@
+from stdo.configs.base import STDOConfig

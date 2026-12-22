@@ -1,0 +1,8 @@
+{
+  "pass_rate": 0.9973262032085561,
+  "n_examples": 374,
+  "n_passed": 373,
+  "negative_controls_ok": true,
+  "code_verify_sha256": "0affe9b0c294c216e663f3e3f46afdcb01e016b5a0ced7429e4437d5c267036c",
+  "date": "2026-11-03T13:43:51"
+}

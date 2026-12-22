@@ -1,0 +1,1298 @@
+{
+  "models": {
+    "qwen_math_1p5b": {
+      "hf": "Qwen/Qwen2.5-Math-1.5B",
+      "role": "main (paper)",
+      "ngpu": 2,
+      "lr": "1e-5",
+      "vllm_util": 0.25,
+      "vllm_maxlen": 4096,
+      "time": "06:00:00",
+      "hours": 2.3,
+      "configs": null
+    },
+    "qwen25_0p5b": {
+      "hf": "Qwen/Qwen2.5-0.5B",
+      "role": "smaller, same family (Qwen2.5)",
+      "ngpu": 2,
+      "lr": "1e-5",
+      "vllm_util": 0.25,
+      "vllm_maxlen": 4096,
+      "time": "06:00:00",
+      "hours": null,
+      "configs": [
+        "grpo",
+        "grapo_sat",
+        "grapo_eq"
+      ]
+    },
+    "qwen_math_7b": {
+      "hf": "Qwen/Qwen2.5-Math-7B",
+      "role": "larger, same family (Math)",
+      "ngpu": 4,
+      "lr": "1e-6",
+      "vllm_util": 0.3,
+      "vllm_maxlen": 4096,
+      "time": "36:00:00",
+      "hours": null,
+      "configs": [
+        "grpo",
+        "grapo_sat",
+        "grapo_eq"
+      ]
+    },
+    "qwen25_7b_instruct": {
+      "hf": "Qwen/Qwen2.5-7B-Instruct",
+      "role": "instruct model",
+      "ngpu": 4,
+      "lr": "1e-6",
+      "vllm_util": 0.3,
+      "vllm_maxlen": 4096,
+      "time": "36:00:00",
+      "hours": null,
+      "configs": [
+        "grpo",
+        "grapo_sat",
+        "grapo_eq"
+      ]
+    },
+    "llama31_8b_instruct": {
+      "hf": "meta-llama/Llama-3.1-8B-Instruct",
+      "role": "different family (gated)",
+      "ngpu": 4,
+      "lr": "1e-6",
+      "vllm_util": 0.3,
+      "vllm_maxlen": 4096,
+      "time": "36:00:00",
+      "hours": null,
+      "configs": [
+        "grpo",
+        "grapo_sat",
+        "grapo_eq"
+      ]
+    }
+  },
+  "datasets": {
+    "math_l5": {
+      "type": "math",
+      "max_samples": 2000,
+      "max_completion": 2048,
+      "blocked": false
+    },
+    "mbpp": {
+      "type": "mbpp",
+      "max_samples": 0,
+      "max_completion": 1024,
+      "blocked": false,
+      "blocked_reason": "run scripts/check_code_reward.py (must pass >= 95%) for the current code_verify.py",
+      "models": [
+        "qwen25_7b_instruct"
+      ],
+      "configs": [
+        "grpo",
+        "grapo_sat"
+      ]
+    }
+  },
+  "sweeps": {
+    "tau_brc": [
+      "grapo_brc_tau4",
+      "grapo_brc",
+      "grapo_brc_tau10"
+    ],
+    "target_std_brc": [
+      "grapo_brc_target_std0.5",
+      "grapo_brc",
+      "grapo_brc_target_std1"
+    ],
+    "kappa_brc": [
+      "grapo_brc_kappa0.005",
+      "grapo_brc",
+      "grapo_brc_kappa0.08"
+    ],
+    "range_sat": [
+      "grapo_sat_range_x0.5",
+      "grapo_sat",
+      "grapo_sat_range_x2"
+    ],
+    "range_brc": [
+      "grapo_brc_range_x0.5",
+      "grapo_brc",
+      "grapo_brc_range_x2"
+    ],
+    "range_eq": [
+      "grapo_eq_range_x0.5",
+      "grapo_eq",
+      "grapo_eq_range_x2"
+    ]
+  },
+  "runs": [
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat",
+      "seed": 43,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat",
+      "seed": 44,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc",
+      "seed": 43,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc",
+      "seed": 44,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq",
+      "seed": 43,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq",
+      "seed": 44,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_cap",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_cap",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_cap",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_ctrlsafe",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_ctrlsafe",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_ctrlsafe",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_safe",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_safe",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_safe",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grpo",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grpo",
+      "seed": 43,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grpo",
+      "seed": 44,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grpo_nokl",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "sapo_nokl",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grpo_beta0",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "sapo",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "sapo",
+      "seed": 43,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "sapo",
+      "seed": 44,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "dapo",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "dapo",
+      "seed": 43,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "dapo",
+      "seed": 44,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "gspo",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "gspo",
+      "seed": 43,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "gspo",
+      "seed": 44,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "dr_grpo",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "bnpo",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_kl_penalty",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_kl_penalty",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_kl_penalty",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_linear",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_softsign",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_softsign",
+      "seed": 43,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_softsign",
+      "seed": 44,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_arctan",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_arctan",
+      "seed": 43,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_arctan",
+      "seed": 44,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grpo_adapt_beta",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grpo_adapt_clip",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_no_signal_gate",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_token_level",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_no_signal_gate",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_token_level",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_no_signal_gate",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_token_level",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_lennorm_sqrt",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_lennorm_sqrt",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_with_soft_ref",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_with_soft_ref",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_fixed_c1.5",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_fixed_c3",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_fixed_c6",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_fixed_c9",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_fixed_c12",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_fixed_c1.05",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_fixed_c1.15",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_fixed_c1.5",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_fixed_c2",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_fixed_c3",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_fixed_c4",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_fixed_c1.15",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_fixed_c1.5",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_fixed_c2",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_fixed_c3",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_fixed_c4",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_tau4",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_tau10",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_target_std0.5",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_target_std1",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_kappa0.005",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_kappa0.08",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_range_x0.5",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_range_x2",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_tau4",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_tau10",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_tau10",
+      "seed": 43,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_tau10",
+      "seed": 44,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_target_std0.5",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_target_std1",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_kappa0.005",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_kappa0.08",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_range_x0.5",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_range_x2",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_tau4",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_tau10",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_target_std0.5",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_target_std1",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_kappa0.005",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_kappa0.08",
+      "seed": 42,
+      "priority": "P3",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_range_x0.5",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_range_x2",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat_dapo_overlong",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_brc_dapo_overlong",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq_dapo_overlong",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grpo",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": "",
+      "variant": "offpolicy",
+      "env": {
+        "GEN_BS": 32
+      }
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "dapo",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": "",
+      "variant": "offpolicy",
+      "env": {
+        "GEN_BS": 32
+      }
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "gspo",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": "",
+      "variant": "offpolicy",
+      "env": {
+        "GEN_BS": 32
+      }
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "sapo",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": "",
+      "variant": "offpolicy",
+      "env": {
+        "GEN_BS": 32
+      }
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grpo_adapt_clip",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": "",
+      "variant": "offpolicy",
+      "env": {
+        "GEN_BS": 32
+      }
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": "",
+      "variant": "offpolicy",
+      "env": {
+        "GEN_BS": 32
+      }
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grpo_beta0",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": "",
+      "variant": "timing",
+      "env": {
+        "DISABLE_DIAG": 1,
+        "MAX_STEPS": 100,
+        "RUN_TAG": "timing"
+      }
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grpo",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": "",
+      "variant": "timing",
+      "env": {
+        "DISABLE_DIAG": 1,
+        "MAX_STEPS": 100,
+        "RUN_TAG": "timing"
+      }
+    },
+    {
+      "model": "qwen_math_1p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat",
+      "seed": 42,
+      "priority": "P2",
+      "blocked": false,
+      "reason": "",
+      "variant": "timing",
+      "env": {
+        "DISABLE_DIAG": 1,
+        "MAX_STEPS": 100,
+        "RUN_TAG": "timing"
+      }
+    },
+    {
+      "model": "qwen25_0p5b",
+      "dataset": "math_l5",
+      "config": "grpo",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen25_0p5b",
+      "dataset": "math_l5",
+      "config": "grapo_sat",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen25_0p5b",
+      "dataset": "math_l5",
+      "config": "grapo_eq",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_7b",
+      "dataset": "math_l5",
+      "config": "grpo",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_7b",
+      "dataset": "math_l5",
+      "config": "grapo_sat",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen_math_7b",
+      "dataset": "math_l5",
+      "config": "grapo_eq",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen25_7b_instruct",
+      "dataset": "math_l5",
+      "config": "grpo",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen25_7b_instruct",
+      "dataset": "math_l5",
+      "config": "grapo_sat",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen25_7b_instruct",
+      "dataset": "math_l5",
+      "config": "grapo_eq",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "llama31_8b_instruct",
+      "dataset": "math_l5",
+      "config": "grpo",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "llama31_8b_instruct",
+      "dataset": "math_l5",
+      "config": "grapo_sat",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "llama31_8b_instruct",
+      "dataset": "math_l5",
+      "config": "grapo_eq",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "model": "qwen25_7b_instruct",
+      "dataset": "mbpp",
+      "config": "grpo",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": "run scripts/check_code_reward.py (must pass >= 95%) for the current code_verify.py"
+    },
+    {
+      "model": "qwen25_7b_instruct",
+      "dataset": "mbpp",
+      "config": "grapo_sat",
+      "seed": 42,
+      "priority": "P1",
+      "blocked": false,
+      "reason": "run scripts/check_code_reward.py (must pass >= 95%) for the current code_verify.py"
+    }
+  ]
+}

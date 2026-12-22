@@ -1,0 +1,1167 @@
+[
+  {
+    "name": "grapo_sat",
+    "group": "main",
+    "kind": "main",
+    "priority": "P1",
+    "source": "paper",
+    "tags": [
+      "paper-main"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc",
+    "group": "main",
+    "kind": "main",
+    "priority": "P1",
+    "source": "paper",
+    "tags": [
+      "paper-main"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq",
+    "group": "main",
+    "kind": "main",
+    "priority": "P1",
+    "source": "paper",
+    "tags": [
+      "paper-main"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_cap",
+    "group": "main",
+    "kind": "main_cap",
+    "priority": "P1",
+    "source": "this work: outlier safeguard",
+    "tags": [
+      "delta-cap"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_cap",
+    "group": "main",
+    "kind": "main_cap",
+    "priority": "P1",
+    "source": "this work: outlier safeguard",
+    "tags": [
+      "delta-cap"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_cap",
+    "group": "main",
+    "kind": "main_cap",
+    "priority": "P1",
+    "source": "this work: outlier safeguard",
+    "tags": [
+      "delta-cap"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_ctrlsafe",
+    "group": "tuning",
+    "kind": "controller_tuning",
+    "priority": "P2",
+    "source": "post-Wave-A controller safety tuning",
+    "tags": [
+      "tune-controller"
+    ],
+    "requires": [
+      "Select only by training-dynamics criteria on seed 42.",
+      "Confirm the chosen candidate on seeds 43 and 44."
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_ctrlsafe",
+    "group": "tuning",
+    "kind": "controller_tuning",
+    "priority": "P2",
+    "source": "post-Wave-A controller safety tuning",
+    "tags": [
+      "tune-controller"
+    ],
+    "requires": [
+      "Select only by training-dynamics criteria on seed 42.",
+      "Confirm the chosen candidate on seeds 43 and 44."
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_ctrlsafe",
+    "group": "tuning",
+    "kind": "controller_tuning",
+    "priority": "P2",
+    "source": "post-Wave-A controller safety tuning",
+    "tags": [
+      "tune-controller"
+    ],
+    "requires": [
+      "Select only by training-dynamics criteria on seed 42.",
+      "Confirm the chosen candidate on seeds 43 and 44."
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_safe",
+    "group": "tuning",
+    "kind": "controller_and_floor_tuning",
+    "priority": "P2",
+    "source": "post-Wave-A controller plus curvature-floor tuning",
+    "tags": [
+      "tune-controller",
+      "tune-c-floor"
+    ],
+    "requires": [
+      "Select only by training-dynamics criteria on seed 42.",
+      "Confirm the chosen candidate on seeds 43 and 44."
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_safe",
+    "group": "tuning",
+    "kind": "controller_and_floor_tuning",
+    "priority": "P2",
+    "source": "post-Wave-A controller plus curvature-floor tuning",
+    "tags": [
+      "tune-controller",
+      "tune-c-floor"
+    ],
+    "requires": [
+      "Select only by training-dynamics criteria on seed 42.",
+      "Confirm the chosen candidate on seeds 43 and 44."
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_safe",
+    "group": "tuning",
+    "kind": "controller_and_floor_tuning",
+    "priority": "P2",
+    "source": "post-Wave-A controller plus curvature-floor tuning",
+    "tags": [
+      "tune-controller",
+      "tune-c-floor"
+    ],
+    "requires": [
+      "Select only by training-dynamics criteria on seed 42.",
+      "Confirm the chosen candidate on seeds 43 and 44."
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grpo",
+    "group": "baseline",
+    "kind": "baseline",
+    "priority": "P1",
+    "source": "paper",
+    "tags": [
+      "B-baselines"
+    ],
+    "requires": [],
+    "provenance": "paper: eps in {.1,.2,.3} x beta in {.005,.01,.02,.05}, best stable = (0.2, 0.02)",
+    "verified": true
+  },
+  {
+    "name": "grpo_nokl",
+    "group": "baseline",
+    "kind": "baseline",
+    "priority": "P1",
+    "source": "reviewer B",
+    "tags": [
+      "B-baselines"
+    ],
+    "requires": [],
+    "provenance": "GRPO without KL; matches old code where the KL term had no gradient",
+    "verified": true
+  },
+  {
+    "name": "sapo_nokl",
+    "group": "baseline",
+    "kind": "baseline",
+    "priority": "P1",
+    "source": "reviewer B",
+    "tags": [
+      "B-baselines"
+    ],
+    "requires": [],
+    "provenance": "SAPO as in its paper: no KL term",
+    "verified": false
+  },
+  {
+    "name": "grpo_beta0",
+    "group": "baseline",
+    "kind": "baseline",
+    "priority": "P2",
+    "source": "reviewer B",
+    "tags": [
+      "B-baselines"
+    ],
+    "requires": [],
+    "provenance": "GRPO with beta = 0: TRL then loads NO reference model. Used only for the compute / memory comparison (E1, E2); all other methods carry a reference model",
+    "verified": true
+  },
+  {
+    "name": "sapo",
+    "group": "baseline",
+    "kind": "baseline",
+    "priority": "P1",
+    "source": "paper",
+    "tags": [
+      "B-baselines"
+    ],
+    "requires": [
+      "TRL loss_type=sapo"
+    ],
+    "provenance": "tau_pos/tau_neg: TRL docs (authors' recommended); beta=0.02 matched to GRPO \u2014 VERIFY",
+    "verified": false
+  },
+  {
+    "name": "dapo",
+    "group": "baseline",
+    "kind": "baseline",
+    "priority": "P1",
+    "source": "reviewer B",
+    "tags": [
+      "B-baselines"
+    ],
+    "requires": [],
+    "provenance": "DAPO clip-higher, no KL; TRL loss_type=dapo; NO dynamic sampling / overlong shaping. NOTE: with one update per rollout the importance ratio is 1 and the clip is inactive",
+    "verified": true
+  },
+  {
+    "name": "gspo",
+    "group": "baseline",
+    "kind": "baseline",
+    "priority": "P1",
+    "source": "reviewer B",
+    "tags": [
+      "B-baselines"
+    ],
+    "requires": [
+      "train_stdo GSPO -> loss_type=grpo + importance_sampling_level=sequence"
+    ],
+    "provenance": "TRL GSPO recipe: importance_sampling_level=sequence, loss_type=grpo, eps=3e-4/4e-4, beta=0. NOTE: with one update per rollout the importance ratio is 1 and the clip is inactive",
+    "verified": true
+  },
+  {
+    "name": "dr_grpo",
+    "group": "baseline",
+    "kind": "baseline",
+    "priority": "P2",
+    "source": "reviewer B",
+    "tags": [
+      "B-baselines"
+    ],
+    "requires": [
+      "TRL loss_type=dr_grpo",
+      "scale_rewards passthrough"
+    ],
+    "provenance": "Dr.GRPO: no std scaling / no length norm, beta=0; TRL loss_type=dr_grpo \u2014 VERIFY",
+    "verified": false
+  },
+  {
+    "name": "bnpo",
+    "group": "baseline",
+    "kind": "baseline",
+    "priority": "P2",
+    "source": "reviewer B",
+    "tags": [
+      "B-baselines"
+    ],
+    "requires": [
+      "TRL loss_type=bnpo"
+    ],
+    "provenance": "TRL loss_type=bnpo; hyper-parameters not verified",
+    "verified": false
+  },
+  {
+    "name": "grapo_sat_kl_penalty",
+    "group": "geometry",
+    "kind": "kl_penalty",
+    "priority": "P2",
+    "source": "paper",
+    "tags": [
+      "I-geometry"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_kl_penalty",
+    "group": "geometry",
+    "kind": "kl_penalty",
+    "priority": "P2",
+    "source": "paper",
+    "tags": [
+      "I-geometry"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_kl_penalty",
+    "group": "geometry",
+    "kind": "kl_penalty",
+    "priority": "P3",
+    "source": "reviewer I",
+    "tags": [
+      "I-geometry"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_linear",
+    "group": "geometry",
+    "kind": "linear",
+    "priority": "P1",
+    "source": "reviewer I",
+    "tags": [
+      "I-geometry"
+    ],
+    "requires": [
+      "stdo_core linear branch (unit-tested)"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_softsign",
+    "group": "geometry",
+    "kind": "alt_surrogate",
+    "priority": "P2",
+    "source": "reviewer I",
+    "tags": [
+      "I-geometry-control"
+    ],
+    "requires": [
+      "stdo.surrogate.alt_surrogates"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_arctan",
+    "group": "geometry",
+    "kind": "alt_surrogate",
+    "priority": "P2",
+    "source": "reviewer I",
+    "tags": [
+      "I-geometry-control"
+    ],
+    "requires": [
+      "stdo.surrogate.alt_surrogates"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grpo_adapt_beta",
+    "group": "geometry",
+    "kind": "adapt",
+    "priority": "P1",
+    "source": "reviewer I",
+    "tags": [
+      "I-geometry"
+    ],
+    "requires": [
+      "AdaptiveActuatorCallback",
+      "VERIFY TRL reads trainer.beta each step"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grpo_adapt_clip",
+    "group": "geometry",
+    "kind": "adapt",
+    "priority": "P1",
+    "source": "reviewer I",
+    "tags": [
+      "I-geometry"
+    ],
+    "requires": [
+      "AdaptiveActuatorCallback",
+      "VERIFY TRL reads trainer.epsilon_low/high each step"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_no_signal_gate",
+    "group": "component",
+    "kind": "no_gate",
+    "priority": "P2",
+    "source": "paper",
+    "tags": [
+      "I-component"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_token_level",
+    "group": "component",
+    "kind": "token",
+    "priority": "P1",
+    "source": "reviewer I/B",
+    "tags": [
+      "B-token-vs-seq",
+      "I-component"
+    ],
+    "requires": [
+      "stdo_core ratio_level"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_no_signal_gate",
+    "group": "component",
+    "kind": "no_gate",
+    "priority": "P2",
+    "source": "paper",
+    "tags": [
+      "I-component"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_token_level",
+    "group": "component",
+    "kind": "token",
+    "priority": "P1",
+    "source": "reviewer I/B",
+    "tags": [
+      "B-token-vs-seq",
+      "I-component"
+    ],
+    "requires": [
+      "stdo_core ratio_level"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_no_signal_gate",
+    "group": "component",
+    "kind": "no_gate",
+    "priority": "P3",
+    "source": "reviewer I",
+    "tags": [
+      "I-component"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_token_level",
+    "group": "component",
+    "kind": "token",
+    "priority": "P1",
+    "source": "reviewer I/B",
+    "tags": [
+      "B-token-vs-seq",
+      "I-component"
+    ],
+    "requires": [
+      "stdo_core ratio_level"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_lennorm_sqrt",
+    "group": "component",
+    "kind": "lennorm",
+    "priority": "P2",
+    "source": "reviewer B",
+    "tags": [
+      "B-length-bias"
+    ],
+    "requires": [
+      "Delta = sum(delta)/sqrt(len) changes the meaning of kappa and of the c range: ablation only"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_lennorm_sqrt",
+    "group": "component",
+    "kind": "lennorm",
+    "priority": "P2",
+    "source": "reviewer B",
+    "tags": [
+      "B-length-bias"
+    ],
+    "requires": [
+      "Delta = sum(delta)/sqrt(len) changes the meaning of kappa and of the c range: ablation only"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_with_soft_ref",
+    "group": "component",
+    "kind": "soft_ref",
+    "priority": "P3",
+    "source": "paper (verify)",
+    "tags": [
+      "I-component"
+    ],
+    "requires": [
+      "soft_ref KL gate independent of EMA"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_with_soft_ref",
+    "group": "component",
+    "kind": "soft_ref",
+    "priority": "P3",
+    "source": "paper (verify)",
+    "tags": [
+      "I-component"
+    ],
+    "requires": [
+      "soft_ref KL gate independent of EMA"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_fixed_c1.5",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P1",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_fixed_c3",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P1",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_fixed_c6",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P1",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_fixed_c9",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P1",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_fixed_c12",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P1",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_fixed_c1.05",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P1",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_fixed_c1.15",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P1",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_fixed_c1.5",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P1",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_fixed_c2",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P1",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_fixed_c3",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P1",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_fixed_c4",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P1",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_fixed_c1.15",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P2",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_fixed_c1.5",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P2",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_fixed_c2",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P2",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_fixed_c3",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P2",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_fixed_c4",
+    "group": "fixed_c",
+    "kind": "fixed",
+    "priority": "P2",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-table4"
+    ],
+    "requires": [
+      "stdo_core fixed_c_value"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_tau4",
+    "group": "sensitivity",
+    "kind": "tau",
+    "priority": "P3",
+    "source": "reviewer H",
+    "tags": [
+      "H-sensitivity"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_tau10",
+    "group": "sensitivity",
+    "kind": "tau",
+    "priority": "P3",
+    "source": "reviewer H",
+    "tags": [
+      "H-sensitivity"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_target_std0.5",
+    "group": "sensitivity",
+    "kind": "target_std",
+    "priority": "P3",
+    "source": "reviewer B",
+    "tags": [
+      "H-sensitivity"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_target_std1",
+    "group": "sensitivity",
+    "kind": "target_std",
+    "priority": "P3",
+    "source": "reviewer B",
+    "tags": [
+      "H-sensitivity"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_kappa0.005",
+    "group": "sensitivity",
+    "kind": "kappa",
+    "priority": "P3",
+    "source": "reviewer B",
+    "tags": [
+      "B-target-KL"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_kappa0.08",
+    "group": "sensitivity",
+    "kind": "kappa",
+    "priority": "P3",
+    "source": "reviewer B",
+    "tags": [
+      "B-target-KL"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_range_x0.5",
+    "group": "sensitivity",
+    "kind": "range",
+    "priority": "P2",
+    "source": "reviewer B",
+    "tags": [
+      "B-curvature-range"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_range_x2",
+    "group": "sensitivity",
+    "kind": "range",
+    "priority": "P2",
+    "source": "reviewer B",
+    "tags": [
+      "B-curvature-range"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_tau4",
+    "group": "sensitivity",
+    "kind": "tau",
+    "priority": "P2",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-sensitivity"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_tau10",
+    "group": "sensitivity",
+    "kind": "tau",
+    "priority": "P1",
+    "source": "paper + reviewer H",
+    "tags": [
+      "H-sensitivity"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_target_std0.5",
+    "group": "sensitivity",
+    "kind": "target_std",
+    "priority": "P2",
+    "source": "paper",
+    "tags": [
+      "H-sensitivity"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_target_std1",
+    "group": "sensitivity",
+    "kind": "target_std",
+    "priority": "P2",
+    "source": "paper",
+    "tags": [
+      "H-sensitivity"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_kappa0.005",
+    "group": "sensitivity",
+    "kind": "kappa",
+    "priority": "P3",
+    "source": "reviewer B",
+    "tags": [
+      "B-target-KL"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_kappa0.08",
+    "group": "sensitivity",
+    "kind": "kappa",
+    "priority": "P3",
+    "source": "reviewer B",
+    "tags": [
+      "B-target-KL"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_range_x0.5",
+    "group": "sensitivity",
+    "kind": "range",
+    "priority": "P2",
+    "source": "reviewer B",
+    "tags": [
+      "B-curvature-range"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_range_x2",
+    "group": "sensitivity",
+    "kind": "range",
+    "priority": "P2",
+    "source": "reviewer B",
+    "tags": [
+      "B-curvature-range"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_tau4",
+    "group": "sensitivity",
+    "kind": "tau",
+    "priority": "P3",
+    "source": "reviewer H",
+    "tags": [
+      "H-sensitivity"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_tau10",
+    "group": "sensitivity",
+    "kind": "tau",
+    "priority": "P3",
+    "source": "reviewer H",
+    "tags": [
+      "H-sensitivity"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_target_std0.5",
+    "group": "sensitivity",
+    "kind": "target_std",
+    "priority": "P3",
+    "source": "reviewer B",
+    "tags": [
+      "H-sensitivity"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_target_std1",
+    "group": "sensitivity",
+    "kind": "target_std",
+    "priority": "P3",
+    "source": "reviewer B",
+    "tags": [
+      "H-sensitivity"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_kappa0.005",
+    "group": "sensitivity",
+    "kind": "kappa",
+    "priority": "P3",
+    "source": "reviewer B",
+    "tags": [
+      "B-target-KL"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_kappa0.08",
+    "group": "sensitivity",
+    "kind": "kappa",
+    "priority": "P3",
+    "source": "reviewer B",
+    "tags": [
+      "B-target-KL"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_range_x0.5",
+    "group": "sensitivity",
+    "kind": "range",
+    "priority": "P2",
+    "source": "reviewer B",
+    "tags": [
+      "B-curvature-range"
+    ],
+    "requires": [
+      "EQ has no interior equilibrium for c <~ 1 (paper: eq_fix collapses); this run may collapse by construction"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_range_x2",
+    "group": "sensitivity",
+    "kind": "range",
+    "priority": "P2",
+    "source": "reviewer B",
+    "tags": [
+      "B-curvature-range"
+    ],
+    "requires": [],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_sat_dapo_overlong",
+    "group": "combo",
+    "kind": "overlong",
+    "priority": "P2",
+    "source": "reviewer B (PARTIAL: DAPO overlong filtering only)",
+    "tags": [
+      "B-combo"
+    ],
+    "requires": [
+      "GRAPO+GSPO and full GRAPO+DAPO (dynamic sampling) are NOT defined"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_brc_dapo_overlong",
+    "group": "combo",
+    "kind": "overlong",
+    "priority": "P2",
+    "source": "reviewer B (PARTIAL: DAPO overlong filtering only)",
+    "tags": [
+      "B-combo"
+    ],
+    "requires": [
+      "GRAPO+GSPO and full GRAPO+DAPO (dynamic sampling) are NOT defined"
+    ],
+    "provenance": "",
+    "verified": true
+  },
+  {
+    "name": "grapo_eq_dapo_overlong",
+    "group": "combo",
+    "kind": "overlong",
+    "priority": "P2",
+    "source": "reviewer B (PARTIAL: DAPO overlong filtering only)",
+    "tags": [
+      "B-combo"
+    ],
+    "requires": [
+      "GRAPO+GSPO and full GRAPO+DAPO (dynamic sampling) are NOT defined"
+    ],
+    "provenance": "",
+    "verified": true
+  }
+]
