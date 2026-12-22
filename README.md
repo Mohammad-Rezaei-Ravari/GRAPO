@@ -2,7 +2,7 @@
 
 **Geometry-Regulated Adaptive Policy Optimization for Stable Language Model Alignment**
 
-Research code for reinforcement learning with verifiable rewards (RLVR). The project implements reference-anchored policy objectives, optional curvature feedback, distributed training through Hugging Face TRL, and evaluation for mathematical reasoning and Python code generation. The paper is in [main_revised.tex](main_revised.tex).
+Research code for reinforcement learning with verifiable rewards (RLVR). The project implements reference-anchored policy objectives, optional curvature feedback, distributed training through Hugging Face TRL, and evaluation for mathematical reasoning and Python code generation.
 
 ## Method
 
@@ -16,7 +16,7 @@ GRAPO uses group-relative advantages from sampled completions. For a valid token
 
 SAT can cancel opposite token deviations before gating. BRC and EQ apply their nonlinearities before averaging. Curvature can be fixed or adjusted by a detached controller using a completion-level drift proxy. The proxy is not exact policy KL. The paper uses `ε = 0.01` for the additive variants.
 
-The paper distinguishes reward retention during training from held-out accuracy. For example, on Qwen2.5-Math-1.5B, sampled MATH-500 pass@1 was 64.3% for SAT, 60.2% for KL-penalized GRPO and 61.6% for DAPO. Greedy accuracy favored penalized GRPO over SAT (64.6% vs. 63.8%). Results depend on the objective, learning rate, model and decoding budget. See the paper for cohorts, limitations and ablations.
+Reward retention during training and held-out accuracy are distinct measures. For example, on Qwen2.5-Math-1.5B, sampled MATH-500 pass@1 was 64.3% for SAT, 60.2% for KL-penalized GRPO and 61.6% for DAPO. Greedy accuracy favored penalized GRPO over SAT (64.6% vs. 63.8%). Results depend on the objective, learning rate, model and decoding budget.
 
 ## Repository layout
 
@@ -30,7 +30,6 @@ The paper distinguishes reward retention during training from held-out accuracy.
 | `evaluation/` | Reasoning and code evaluation, checkpoint export helpers and statistics. |
 | `scripts/` | Slurm training and evaluation launchers, configuration and execution-plan generators, and their dependencies. |
 | `grapo_suite.py` | Slurm experiment planning and submission utility. |
-| `main_revised.tex` | Paper source, including methodology, results and appendices. |
 
 Historical scripts and additional configurations are stored locally in `archive/` with their original relative paths. This directory is excluded from Git. It may contain credentials and private run artifacts. Review it carefully before sharing any files from it.
 
@@ -131,4 +130,4 @@ Training outputs typically include `train_log.jsonl`, run metadata, `run_summary
 
 Training checkpoints, raw rollouts and cluster logs are intentionally excluded from source control. The paper's aggregate evaluation means do not establish paired training-seed differences. Retain the run metadata and software versions when conducting new experiments.
 
-The LaTeX source references TACL style and bibliography files and figures that are not included in this checkout. Supply those assets to build the PDF. No license file is currently included. Confirm the intended license before redistributing the code.
+No license file is currently included. Confirm the intended license before redistributing the code.
