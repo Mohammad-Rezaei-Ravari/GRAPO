@@ -1,5 +1,11 @@
 # GRAPO
 
+[![Open Live Experiment Dashboard](https://img.shields.io/badge/Live%20Dashboard-Open%20Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://grapo-experiment-dashboard.streamlit.app/)
+
+**[Explore the live experiment dashboard →](https://grapo-experiment-dashboard.streamlit.app/)**
+
+Compare training curves, evaluation metrics, and configurations across experiment groups and seeds.
+
 **Geometry-Regulated Adaptive Policy Optimization for Stable Language Model Alignment**
 
 Research code for reinforcement learning with verifiable rewards (RLVR). The project implements reference-anchored policy objectives, optional curvature feedback, distributed training through Hugging Face TRL, and evaluation for mathematical reasoning and Python code generation.
