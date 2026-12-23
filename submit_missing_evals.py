@@ -99,7 +99,6 @@ def checkpoint_identity(cfg, mappings):
 
 
 def checkpoint_signature(path):
-    """Return a lightweight snapshot, or None for missing/incomplete weights."""
     try:
         def stamp(p):
             stat = p.stat()

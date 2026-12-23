@@ -1,15 +1,3 @@
-"""STDO/GRAPO trainer built on top of TRL's GRPOTrainer.
-
-The trainer has two explicit execution modes:
-
-* strict + num_iterations=1: paper-faithful, reference-anchored GRAPO.
-* old_anchor + num_iterations>1: documented rollout-reuse extension.
-
-Generation-batch reuse and optimizer-iteration reuse are intentionally kept
-separate. For controlled experiments, generation_batch_size must equal the
-effective training batch size; num_iterations alone controls rollout reuse.
-"""
-
 from __future__ import annotations
 
 import math
@@ -208,7 +196,6 @@ class STDOTrainer(GRPOTrainer):
         return self._metrics[mode]
 
     def _log_metrics(self, mode: str, values: Dict[str, Any]) -> None:
-        """Gather all scalar metrics in one fixed-layout collective."""
         if not values:
             return
         names = sorted(values)

@@ -11,7 +11,6 @@ from concurrent.futures import ProcessPoolExecutor
 
 
 def default_workers():
-    """CPUs actually available to this job (Slurm cgroup / affinity aware)."""
     try:
         return len(os.sched_getaffinity(0))
     except AttributeError:
@@ -19,7 +18,6 @@ def default_workers():
 
 
 def run_one(job):
-    """job = (key, completion, test_list, entry_point, timeout_sec) -> (key, result dict)."""
     from stdo.rewards.code_verify import run_code_tests
 
     key, completion, test_list, entry_point, timeout_sec = job
@@ -37,7 +35,6 @@ def run_one(job):
 
 
 def run_test_jobs(jobs, workers=None, chunksize=8):
-    """Run all jobs; returns {key: result dict}. workers <= 1 runs serially."""
     jobs = list(jobs)
     if not jobs:
         return {}

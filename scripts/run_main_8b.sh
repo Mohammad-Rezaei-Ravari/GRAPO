@@ -171,8 +171,6 @@ fi
 }
 
 # ─────────────────────── Cache validation ───────────────────────
-# این مرحله فقط وجود مدل local را بررسی می‌کند. اگر مدل cache نباشد،
-# job پیش از اجرای distributed متوقف می‌شود.
 python - <<PY
 from huggingface_hub import snapshot_download
 
@@ -195,7 +193,6 @@ if [ "$CACHE_CODE" -ne 0 ]; then
   exit "$CACHE_CODE"
 fi
 
-# از اینجا به بعد هیچ process ای نباید برای config/tokenizer/model به اینترنت وصل شود.
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
 export HF_DATASETS_OFFLINE=0
@@ -242,7 +239,6 @@ fi
 # ─────────────────────── vLLM arguments ───────────────────────
 VLLM_ARGS=()
 if [ "$USE_VLLM" = "1" ]; then
-  # sleep mode عمداً فعال نیست؛ تست قبلی stale-weight mismatch نشان داد.
   VLLM_ARGS=(
     --use_vllm
     --vllm_mode colocate
@@ -374,7 +370,6 @@ for key in (
         print(f"{key}: first={values[0]} last={values[-1]}")
 PY
 
-# فقط بعد از اجرای موفق checkpointهای میانی پاک شوند.
 if [ "$CODE" -eq 0 ] && [ -f "$OUT/final/FINAL_CHECKPOINT.json" ]; then
   echo "FINAL CHECKPOINT MANIFEST: $OUT/final/FINAL_CHECKPOINT.json"
   cat "$OUT/final/FINAL_CHECKPOINT.json"

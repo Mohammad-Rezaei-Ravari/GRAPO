@@ -7,10 +7,6 @@ import torch.nn.functional as F
 _LOG2 = math.log(2.0)
 
 def logcosh(x: torch.Tensor) -> torch.Tensor:
-    """
-    log(cosh(x)) — numerically stable برای همه x.
-    log cosh(x) = |x| − log2 + softplus(−2|x|)
-    """
     abs_x = x.abs()
     return abs_x - _LOG2 + F.softplus(-2.0 * abs_x)
 
@@ -22,15 +18,6 @@ def surrogate_loss(
     epsilon: float = 0.01,
     mode: Literal["eq", "brc"] = "brc"
 ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-    """
-    محاسبه مقدار تابع زیان (Surrogate)، گرادیان و قطر هسین برای دو حالت eq و brc.
-
-    حالت eq (اصلی):
-        ℓ_eq(Δ) = A·Δ − (|A|+ε)·c·logcosh(Δ)
-
-    حالت brc:
-        ℓ_brc(Δ) = A·Δ − (|A|+ε)/c · logcosh(c·Δ)
-    """
     scale = advantages.abs() + epsilon  # |A| + ε (> 0)
 
     if mode == "eq":
@@ -72,15 +59,8 @@ def optimal_delta(
     epsilon: float = 0.01,
     mode: Literal["eq", "brc"] = "brc"
 ) -> torch.Tensor:
-    """
-    محاسبه Δ بهینه (Δ*) برای هر دو حالت.
-    
-    eq: Δ* = atanh( A / ((|A|+ε)·c) )
-    brc:  Δ* = atanh( A / (|A|+ε) ) / c
-    """
     if mode == "eq":
         rho = advantages / ((advantages.abs() + epsilon) * c)
-        # برای حالت eq ممکن است rho از بازه [-1, 1] خارج شود، کلمپ ضروری است
         rho = torch.clamp(rho, -0.999, 0.999)
         return torch.atanh(rho)
         
@@ -98,14 +78,10 @@ def optimal_delta(
 
 def lipschitz_bound(
     advantages: torch.Tensor,
-    c: float = None,  # فقط در حالت eq استفاده می‌شود
+    c: float = None,
     epsilon: float = 0.01,
     mode: Literal["eq", "brc"] = "brc"
 ) -> float:
-    """
-    eq: L = |A| + c·(|A|+ε)
-    brc:  L = |A| + (|A|+ε)
-    """
     adv_abs = float(advantages.abs().mean().item())
     
     if mode == "eq":
@@ -127,10 +103,6 @@ def smoothness_bound(
     epsilon: float = 0.01,
     mode: Literal["eq", "brc"] = "brc"
 ) -> float:
-    """
-    محاسبه ثابت همواری (β). فرمول ترم اول در هر دو حالت یکسان است اما L تفاوت دارد.
-    β = (|A|+ε)·c·G² + L·H
-    """
     adv_abs = float(advantages.abs().mean().item())
     L = lipschitz_bound(advantages, c=c, epsilon=epsilon, mode=mode)
     

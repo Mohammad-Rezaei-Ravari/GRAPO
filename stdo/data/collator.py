@@ -8,18 +8,6 @@ def custom_collator(
     tokenizer,
     device: Optional[Union[str, torch.device]] = None,
 ) -> Callable[[List[Dict[str, Any]]], Dict[str, Any]]:
-    """
-    Factory برای collate function.
-
-    - tensor fields (input_ids, attention_mask) را pad می‌کند
-    - فیلدهای متنی و ساختاری را به‌صورت list نگه می‌دارد
-    - tensorها را فقط به device موردنظر منتقل می‌کند
-    - labels اختیاری است و برای SFT baseline لازم می‌شود
-
-    نکته:
-      STDO / GRPO / SAPO masking را در خود loss انجام می‌دهند؛
-      بنابراین labels به‌صورت پیش‌فرض ساخته نمی‌شوند.
-    """
 
     _STRING_FIELDS = (
         "prompt",
@@ -44,9 +32,6 @@ def custom_collator(
 
         padded = data_collator(tensor_samples)
 
-        # ── Optional labels: فقط برای SFT baseline ────────────────
-        # اگر لازم شد، از build_sft_collator یا آرگومان create_labels=True
-        # استفاده کنید.
         #
         # labels = padded["input_ids"].clone()
         # labels[labels == tokenizer.pad_token_id] = -100

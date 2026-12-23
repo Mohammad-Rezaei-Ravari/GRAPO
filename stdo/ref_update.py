@@ -9,19 +9,6 @@ def soft_ema_reference_update(
     config,
     step_log:     Dict[str, Any],
 ) -> Dict[str, Any]:
-    """
-    Soft EMA update روی ref_model:  π_old ← (1−τ)·π_old + τ·π_θ
-
-    شرط‌های اعمال (gate):
-      1. use_soft_ref_ema = True
-      2. step_idx ≥ soft_ref_min_step         (warmup)
-      3. kl_ema   < soft_ref_kl_gate          (KL پایین است)
-      4. reward_mean ≥ soft_ref_rew_gate      (reward کافی است)
-      5. c_t < c_max * soft_ref_ct_gate       (فقط STDO — اگر curvature_c_t موجود نباشد skip)
-
-    Gate 5 فقط برای STDO فعال است.
-    GRPO / SAPO چون curvature_c_t ندارند، این gate را نمی‌بینند.
-    """
     info: Dict[str, Any] = {
         "ref_ema_active":        False,
         "ref_ema_tau_used":      0.0,
@@ -59,8 +46,6 @@ def soft_ema_reference_update(
         )
         return info
 
-    # ── Gate 5: curvature (فقط STDO) ─────────────────────────────
-    # curvature_c_t در GRPO/SAPO موجود نیست → sentinel = None → gate skip
     c_t_raw = step_log.get("curvature_c_t", None)
     if c_t_raw is not None:
         c_t      = float(c_t_raw)
@@ -72,7 +57,6 @@ def soft_ema_reference_update(
             )
             return info
 
-    # ── EMA روی state_dict ────────────────────────────────────────
     # π_old ← (1−τ)·π_old + τ·π_θ
     tau         = float(config.soft_ref_tau)
     total_delta = 0.0
@@ -95,7 +79,6 @@ def soft_ema_reference_update(
         total_delta += float((new_tensor - ref_tensor).abs().mean().item())
         n_tensors   += 1
 
-        # in-place EMA روی ref_model
         ref_tensor.mul_(1.0 - tau).add_(tau * new_tensor)
 
     config.soft_ref_active  = True

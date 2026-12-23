@@ -83,17 +83,14 @@ _INTERNAL_KEYS = {
 
 
 def _gamma_from_tau(tau: float) -> float:
-    """gamma = exp(-1 / tau)."""
     return math.exp(-1.0 / float(tau))
 
 
 def _eta_from_gamma(gamma: float) -> float:
-    """eta = 1 - gamma (unit DC gain)."""
     return 1.0 - float(gamma)
 
 
 def _beta_c_from_kl(beta_kl: float) -> float:
-    """Curvature EMA is intentionally slower than KL EMA."""
     return 1.0 - (1.0 - float(beta_kl)) * _EMA_C_SLOWDOWN
 
 
@@ -106,13 +103,6 @@ def _sigmoid(x: float) -> float:
 
 
 def _soft_ref_gates_from_stability(stability: float, kappa: float) -> Dict[str, float]:
-    """
-    Maps stability in [0, 1] to the legacy soft-reference gates.
-
-    stability = 0.0: stricter activation.
-    stability = 0.5: original default regime.
-    stability = 1.0: easier activation.
-    """
     stability = min(1.0, max(0.0, float(stability)))
     return {
         "kl": float(kappa) * (2.0 + 2.0 * stability),
@@ -571,13 +561,6 @@ class STDOConfig:
     # Helpers
     # ─────────────────────────────────────────────────────────────
     def steady_state_curvature(self, kl: float) -> float:
-        """
-        Curvature at the controller's fixed point for a constant KL.
-
-        With eta = 1 - gamma the controller state converges to u* = (KL - kappa)/kappa,
-        so c* = c_min + (c_max - c_min) * sigmoid(u*).  Verified against logged runs
-        (|c_pred - c_obs| <= ~0.1 on logged runs).  Only meaningful for the legacy/hold controller.
-        """
         u = (float(kl) - self.target_kl) / self.target_kl
         return self.c_min + (self.c_max - self.c_min) * _sigmoid(u)
 
@@ -585,7 +568,6 @@ class STDOConfig:
         return self.reward_scale * rewards + self.reward_shift
 
     def print_config(self) -> None:
-        """Print a compact summary of STDOConfig settings."""
         print("=" * 65)
         print(f"{'STDOConfig v2.1 Summary':^65}")
         print("=" * 65)
@@ -683,11 +665,6 @@ class STDOConfig:
     # Serialisation
     # ─────────────────────────────────────────────────────────────
     def to_dict(self) -> Dict[str, Any]:
-        """
-        Serialisable, user-settable parameters; runtime state and values derived
-        from other parameters are removed.  c_min / c_max are KEPT (an asymmetric
-        range cannot be reconstructed from delta_c), and u_c_init is stored.
-        """
         excluded = {
             # Runtime state.
             "v_hat", "ctrl_anomaly", "v_hat_step", "kl_ema", "step_idx",
@@ -710,12 +687,6 @@ class STDOConfig:
 
     @classmethod
     def from_dict(cls, config_dict: Dict[str, Any], strict: bool = False) -> "STDOConfig":
-        """
-        Build a v2 config from current or legacy v1 dictionaries.
-
-        Unknown keys (not constructor parameters, not known derived/runtime
-        attributes, not starting with '_') are reported; with strict=True they raise.
-        """
         source = dict(config_dict)
 
         if "_name" in source and "description" not in source:
@@ -794,7 +765,6 @@ class STDOConfig:
     # ─────────────────────────────────────────────────────────────
     @classmethod
     def stdo_tanh(cls, **overrides) -> "STDOConfig":
-        """STDO with tanh-gate surrogate (matches the experiments actually run)."""
         defaults = dict(
             method="STDO",
             use_tanh_gate=True,
@@ -822,7 +792,6 @@ class STDOConfig:
 
     @classmethod
     def stdo_cosh(cls, **overrides) -> "STDOConfig":
-        """STDO with log-cosh surrogate."""
         defaults = dict(
             method="STDO",
             use_log_cosh=True,
@@ -871,10 +840,6 @@ class STDOConfig:
     # ─────────────────────────────────────────────────────────────
     @classmethod
     def stdo_tanh_fixed_c(cls, c: float | None = None) -> "STDOConfig":
-        """
-        Fixed-curvature ablation.  Pass c to pin the curvature explicitly; with
-        c=None the curvature stays at its initial value (use_adaptive_c=False).
-        """
         return cls.stdo_tanh(use_adaptive_c=False, use_signal_gate=False,
                              fixed_c_value=c, description="STDO-tanh-fixed-c")
 

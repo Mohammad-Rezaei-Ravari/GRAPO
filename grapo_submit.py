@@ -113,7 +113,6 @@ def read(path):
 
 
 def write(path, obj):
-    """Atomic JSON replace; used for metadata, never for training checkpoints."""
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
@@ -263,7 +262,6 @@ def matrix():
 
 
 def snapshot(root, dst):
-    """Patch the exact code supplied by the user, never the working tree."""
     for pkg in ("stdo", "stdo_trl"):
         shutil.copytree(root/pkg, dst/pkg,
                         ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".git"))
@@ -549,7 +547,6 @@ def check_cfg(cfg, expected):
 
 
 def initialize(cfg, expected):
-    """Set derived controller parameters explicitly on a fresh run."""
     if expected["method"] != "STDO":
         return
     if cfg.use_adaptive_c:
@@ -573,7 +570,6 @@ def initialize(cfg, expected):
 
 
 def numerical_test(cfg, arm):
-    """Actual core loss AND backward vs independent short-tensor reference."""
     import copy
     import torch
     from stdo_trl.losses.stdo_core import stdo_loss_from_trl_tensors

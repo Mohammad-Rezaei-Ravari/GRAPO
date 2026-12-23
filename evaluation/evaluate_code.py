@@ -34,7 +34,6 @@ from stdo.evaluation.code_eval import evaluate_code_completions  # noqa: E402
 
 # ───────────────────────── pure logic ─────────────────────────
 def pass_at_k(n: int, c: int, k: int) -> float:
-    """Unbiased pass@k estimator (Chen et al., 2021)."""
     if n <= 0 or k <= 0:
         return 0.0
     if n < k:
@@ -46,7 +45,6 @@ def pass_at_k(n: int, c: int, k: int) -> float:
 
 def bootstrap_ci(values: Sequence[float], n_bootstrap: int, seed: int,
                  chunk: int = 200) -> Optional[List[float]]:
-    """95% percentile bootstrap over EXAMPLES."""
     x = np.asarray(values, dtype=np.float64)
     n = len(x)
     if n < 2 or n_bootstrap <= 0:
@@ -62,7 +60,6 @@ def bootstrap_ci(values: Sequence[float], n_bootstrap: int, seed: int,
 
 
 def build_prompt(sample: Dict[str, Any], tokenizer=None, use_chat_template: bool = False) -> str:
-    """Training prompt (already formatted in the dataset row); optional chat wrapping."""
     text = str(sample["prompt"])
     if not use_chat_template or tokenizer is None or not hasattr(tokenizer, "apply_chat_template"):
         return text
@@ -76,7 +73,6 @@ def build_prompt(sample: Dict[str, Any], tokenizer=None, use_chat_template: bool
 
 def score_generations(sample: Dict[str, Any], generations: Sequence[Dict[str, Any]],
                       timeout_sec: float = 3.0, memory_mb: int = 512):
-    """Run each generation against the sample's tests. Returns (passed, timeout) flag lists."""
     if not generations:
         return [], []
     out = evaluate_code_completions(
@@ -141,7 +137,6 @@ def summarize(per_example: Sequence[Dict[str, Any]], ks: Sequence[int],
 def evaluate_from_generations(samples: Sequence[Dict[str, Any]], generations: Sequence[Dict[str, Any]],
                               ks: Sequence[int], timeout_sec: float = 3.0, memory_mb: int = 512,
                               bootstrap_samples: int = 1000, bootstrap_seed: int = 2026):
-    """generations[i] = {"greedy": {...}, "samples": [{"text","tokens","finish_reason"}, ...]}"""
     if len(samples) != len(generations):
         raise ValueError("samples and generations must have the same length")
     per_example = [

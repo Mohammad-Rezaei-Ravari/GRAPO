@@ -22,17 +22,6 @@ from typing import Optional
 
 
 def resolve_checkpoint(path: str) -> Path:
-    """
-    Accepts:
-      - a training run directory containing final/FINAL_CHECKPOINT.json
-      - a checkpoint-N directory
-      - an already-exported Hugging Face model directory
-
-    Handles both old relative checkpoint paths such as:
-        stdo_trl_runs/run_name/checkpoint-100
-    and simple relative paths such as:
-        checkpoint-100
-    """
     p = Path(path).expanduser().resolve()
 
     if not p.exists():
@@ -151,12 +140,6 @@ def export_fsdp_checkpoint(
     trust_remote_code: bool = False,
     dtype: str = "bfloat16",
 ) -> Path:
-    """
-    Converts pytorch_model_fsdp.bin + base-model config/tokenizer into a
-    Hugging Face directory usable by vLLM and Transformers.
-
-    The checkpoint must be a FULL_STATE_DICT written by FSDP rank 0.
-    """
     import torch
     from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
@@ -248,7 +231,6 @@ def export_fsdp_checkpoint(
 
 
 def copy_run_metadata(checkpoint_dir: Path, export_dir: Path) -> None:
-    """Preserve experiment provenance beside exported weights."""
     run_dir = checkpoint_dir.parent
 
     for name in (

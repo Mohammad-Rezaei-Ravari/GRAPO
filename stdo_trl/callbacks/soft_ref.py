@@ -9,7 +9,6 @@ _WRAP = re.compile(r"(_fsdp_wrapped_module\.|_checkpoint_wrapped_module\.|_orig_
 
 
 class _ParamView:
-    """state_dict() را از پارامترهای محلی (shard-local در FSDP) می‌سازد."""
 
     def __init__(self, tensors):
         self._tensors = tensors
@@ -33,7 +32,6 @@ class SoftRefEMACallback(TrainerCallback):
         self._warned = False
 
     def _any_rank(self, flag):
-        """True on EVERY rank if the flag is set on at least one rank."""
         tensor = torch.tensor(
             1.0 if flag else 0.0,
             dtype=torch.float32,

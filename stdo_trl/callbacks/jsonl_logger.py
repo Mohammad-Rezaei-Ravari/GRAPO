@@ -66,7 +66,6 @@ class JsonlLogCallback(TrainerCallback):
             file.write(json.dumps(row, default=str) + "\n")
 
     def _read_new_rollouts(self):
-        """Return rollout rows written by all ranks since the last call."""
         base = os.environ.get("STDO_ROLLOUT_LOG")
         if not base:
             return []

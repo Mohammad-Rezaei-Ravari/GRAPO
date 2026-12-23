@@ -187,8 +187,6 @@ class ExperimentLogger:
         self.total_tokens_scored += tokens_scored
         self.total_steps += 1
 
-        # rollout_completed فقط باید در نخستین update هر batch برابر ۱ باشد.
-        # پیش‌فرض ۰ است تا updateهای mu_idx > 0 rollout تکراری نشمارند.
         self.total_rollouts += int(
             record.get("rollout_completed", 0)
         )

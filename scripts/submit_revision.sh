@@ -58,7 +58,6 @@ ARMS=(
   "fix2|grapo_brc_fixed_c1.15|auto|ctrlF_fix|ctrlF_fix|"
   "base|grpo_adapt_beta_cal|auto|-|-|"
   "base|grpo_adapt_clip_cal|auto|-|-|"
-  # اختیاری
   "len|grapo_sat_token_level|hold|ctrlF_len|ctrlF_len|STDO_ALLOW_ABLATION=1"
   "geom|grapo_softsign|hold|ctrlF_geom|ctrlF_geom|"
   "geom|grapo_arctan|hold|ctrlF_geom|ctrlF_geom|"
@@ -68,7 +67,6 @@ ARMS=(
   "fix2|grapo_eq_fixed_c1.15|auto|ctrlF_fix|ctrlF_fix|"
   "fix2|grapo_eq_fixed_c2|auto|ctrlF_fix|ctrlF_fix|"
   "base2|dr_grpo|auto|-|-|"
-  # زمان‌سنجی کوتاه
   "timing|grpo_beta0|auto|timing|timing|DISABLE_DIAG=1"
   "timing|grpo|auto|timing|timing|DISABLE_DIAG=1"
   "geom|grapo_sat_fixed_c4p5_softsign|auto|ctrlF_geom|ctrlF_geom|"

@@ -85,12 +85,6 @@ PRESETS = {
 # =========================================================
 
 def get_preset(name: str) -> STDOConfig:
-    """
-    Load preset by name.
-
-    Example:
-        cfg = get_preset("stdo_tanh")
-    """
     if name not in PRESETS:
         raise ValueError(
             f"Unknown preset '{name}'. "
@@ -101,9 +95,6 @@ def get_preset(name: str) -> STDOConfig:
 
 
 def list_presets():
-    """
-    Print all available presets.
-    """
     for k in PRESETS:
         print(k)
 

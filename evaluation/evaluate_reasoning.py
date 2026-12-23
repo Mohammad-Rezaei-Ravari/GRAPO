@@ -322,10 +322,6 @@ _BOXED_RE = re.compile(r"\\boxed\{((?:[^{}]|\{[^{}]*\})*)\}")
 
 
 def extract_answer(completion: str):
-    """
-    Return (raw_answer, parsed_answer) used only for voting.
-    Last \\boxed{} wins; otherwise fall back to math_verify's extraction.
-    """
     matches = _BOXED_RE.findall(completion)
 
     if matches:
@@ -345,13 +341,6 @@ def _normalize_raw(raw: str) -> str:
 
 
 def cluster_answers(completions: List[str]):
-    """
-    Group answers into equivalence classes (e.g. 1/2 and 0.5 together).
-
-    Cluster ids are assigned in order of first occurrence, so the
-    assignment of sample j depends only on samples < j. This makes one
-    clustering pass valid for every prefix k.
-    """
     clusters: List[Dict[str, Any]] = []
     assignment: List[Optional[int]] = []
 
@@ -426,7 +415,6 @@ def pass_at_k(correctness: List[int], k: int) -> float:
 # statistics
 # ----------------------------------------------------------------------
 def bootstrap_ci_examples(example_values, n_bootstrap, seed, chunk=200):
-    """95% percentile bootstrap over EXAMPLES."""
     values = np.asarray(example_values, dtype=np.float64)
     n = len(values)
 
@@ -452,12 +440,6 @@ def metric_summary(
     bootstrap_samples=1000,
     bootstrap_seed=0,
 ):
-    """
-    seed_values:    one scalar per decoding seed.
-    example_matrix: optional array (num_seeds, num_examples). The CI is a
-                    bootstrap over examples of the seed-averaged score.
-    std is the across-seed (decoding randomness) std, NOT a CI.
-    """
     seed_values = np.asarray(seed_values, dtype=np.float64)
 
     ci = None
@@ -672,10 +654,6 @@ def aggregate_across_seeds(
     bootstrap_samples,
     bootstrap_seed,
 ):
-    """
-    per_seed_examples: {seed_str: [example_result, ...]} in the same
-    seed order as per_seed_summaries.
-    """
     seed_keys = [str(s["seed"]) for s in per_seed_summaries]
 
     def matrix(getter):

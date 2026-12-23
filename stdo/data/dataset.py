@@ -212,13 +212,6 @@ class GenericRLHFDataset(Dataset):
 
 
 class MathDataset(GenericRLHFDataset):
-    """
-    Adapter برای MATH و دیگر دیتاست‌های mathematical RLHF.
-
-    MATH به‌طور طبیعی task_type، entry_point و test_list ندارد؛
-    این adapter آن‌ها را با مقادیر پیش‌فرض اضافه می‌کند تا قرارداد
-    مشترک GenericRLHFDataset و reward dispatcher برقرار بماند.
-    """
 
     def __init__(
         self,
@@ -246,12 +239,6 @@ class MathDataset(GenericRLHFDataset):
 
 
 class CodeDataset(GenericRLHFDataset):
-    """
-    Adapter برای دیتاست‌های code مانند MBPP.
-
-    در حالت عادی loader کد باید task_type، entry_point و test_list را
-    تولید کرده باشد؛ این fallback برای سازگاری با داده‌های ناقص است.
-    """
 
     def __init__(
         self,

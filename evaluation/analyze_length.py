@@ -44,7 +44,6 @@ def parse_labeled(items):
 
 
 def load_eval_run(directory, dataset):
-    """-> {example_id: {"tokens": [...], "correct": [...], "truncated": [...]}} pooled over seeds."""
     pattern = str(Path(directory) / f"{dataset}_seed*_examples.json")
     files = sorted(glob.glob(pattern))
     if not files:
@@ -81,7 +80,6 @@ def bucket_label(lo, hi):
 
 
 def per_prompt_bucket_arrays(run, edges):
-    """Arrays of shape (n_buckets, n_prompts): sum correct, count, sum truncated, sum tokens."""
     nb, ids = len(edges) - 1, sorted(run)
     shape = (nb, len(ids))
     S, C, T, L = (np.zeros(shape) for _ in range(4))
@@ -100,7 +98,6 @@ def per_prompt_bucket_arrays(run, edges):
 
 
 def bootstrap_ratio(num, den, n_boot, rng):
-    """Cluster bootstrap over prompts of sum(num)/sum(den) per bucket -> (est, lo, hi)."""
     nb, P = num.shape
     est = np.where(den.sum(1) > 0, num.sum(1) / np.maximum(den.sum(1), 1), np.nan)
     if P < 2 or n_boot <= 0:
@@ -116,7 +113,6 @@ def bootstrap_ratio(num, den, n_boot, rng):
 
 
 def within_prompt(run):
-    """Per prompt with BOTH correct and incorrect samples and varying length."""
     r_list, d_list = [], []
     for slot in run.values():
         tokens = np.asarray(slot["tokens"])

@@ -32,7 +32,6 @@ NON_METRICS = {"step", "global_step", "time", "timestamp"}
 
 
 def signature(path):
-    """Invalidate the cache when a file changes."""
     stat = path.stat()
     return str(path), stat.st_mtime_ns, stat.st_size
 
@@ -157,7 +156,6 @@ def pointer_part(value):
 
 
 def evaluation_rows(evaluation):
-    """Yield (dataset, metric, eval_seed, value, sd, n_eval_seeds)."""
     if not isinstance(evaluation, dict):
         return
 

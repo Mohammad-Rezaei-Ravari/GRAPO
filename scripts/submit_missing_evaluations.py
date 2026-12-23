@@ -111,7 +111,6 @@ def eval_config(folder):
 
 
 def protocol_check(cfg, target, final_step):
-    """(matches, reason). Missing keys never count as a match."""
     if not cfg:
         return False, "no_evaluation_config"
     for k in ("temperature", "top_p", "num_samples", "max_tokens", "max_model_len"):
@@ -135,7 +134,6 @@ def protocol_check(cfg, target, final_step):
 
 
 def math_status(run, ds, target, final_step):
-    """Return ('ok', path) if a valid result under the target protocol exists, else ('todo', reason)."""
     folders = [eval_root / run.name]
     if eval_root.is_dir():
         folders += [d for d in sorted(eval_root.iterdir()) if d.is_dir() and d.name.startswith(run.name + "_")]

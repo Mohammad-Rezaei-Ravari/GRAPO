@@ -53,7 +53,6 @@ def _parses(code: str) -> bool:
 
 
 def _trim_to_valid_python(code: str, max_trim: int = 400) -> str:
-    """Drops leading prose and trailing garbage until the code parses."""
     if not code.strip() or _parses(code):
         return code
 
@@ -74,12 +73,6 @@ def _trim_to_valid_python(code: str, max_trim: int = 400) -> str:
 
 
 def _normalize_code(completion: str, entry_point: str = "") -> str:
-    """
-    Extracts Python code from a completion.
-
-    Handles: a bare block, a fenced block with or without surrounding text,
-    an unclosed fence (truncated generation), trailing prose and indentation.
-    """
     text = completion.replace("\r\n", "\n").strip()
     code = text
 
@@ -134,10 +127,6 @@ def _build_test_script(
     test_list: Iterable[str],
     entry_point: str,
 ) -> "tuple[str, str]":
-    """
-    Plain concatenation (no textwrap.dedent): multi-line generated code must not
-    change the indentation of the runner.
-    """
     code = _normalize_code(completion, entry_point)
 
     tests = "\n".join(
@@ -173,10 +162,6 @@ def _run_code_tests_once(
     timeout_sec: float = 3.0,
     memory_mb: Optional[int] = 512,
 ) -> CodeVerificationResult:
-    """
-    Runs generated Python code against test assertions in an isolated
-    subprocess. Reward = passed_tests / total_tests (partial credit).
-    """
     if not completion.strip():
         return CodeVerificationResult(False, 0.0, "empty_completion", 0, len(test_list),
                                       "", "", False, "empty_completion")
@@ -275,11 +260,6 @@ def run_code_tests(
     memory_mb: Optional[int] = 512,
     timeout_retries: int = 1,
 ) -> CodeVerificationResult:
-    """
-    Runs the tests; a timeout is retried (default once) so that a transient
-    interpreter start-up stall is not scored as a wrong answer. A genuine
-    infinite loop times out on every attempt and still gets reward 0.
-    """
     result = _run_code_tests_once(
         completion, test_list, entry_point, timeout_sec, memory_mb
     )

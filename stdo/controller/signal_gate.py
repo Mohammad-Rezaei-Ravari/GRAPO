@@ -51,7 +51,6 @@ def is_collapsed(adv_std, threshold: float = 1e-4) -> bool:
 
 
 def entropy_overshoot(entropy, target: float, clip: float = 2.0) -> float:
-    """Clipped positive relative overshoot of entropy above target."""
     h = max(0.0, _scalar(entropy, "entropy"))
     target = _scalar(target, "target")
     if target <= 0.0:

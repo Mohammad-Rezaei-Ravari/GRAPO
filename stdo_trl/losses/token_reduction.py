@@ -12,7 +12,6 @@ def token_policy_loss(
     *,
     sync_dist: bool = True,
 ) -> torch.Tensor:
-    """Reduce [B, T] surrogate values over one distributed microbatch."""
     if token_surrogate.ndim != 2 or token_surrogate.shape != completion_mask.shape:
         raise ValueError("Expected surrogate and completion_mask of shape [B, T]")
 

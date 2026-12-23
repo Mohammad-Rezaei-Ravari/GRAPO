@@ -1,11 +1,3 @@
-"""Numerically safe sequence-level GRAPO loss.
-
-Paper-faithful mode is on-policy and reference anchored. Reusing a rollout with
-``num_iterations > 1`` is intentionally rejected unless an explicit reuse
-correction is selected, because that setting is an extension of GRAPO rather
-than the objective stated in the paper.
-"""
-
 from __future__ import annotations
 
 import os
@@ -29,12 +21,10 @@ from .token_reduction import token_reduction_override
 
 
 def _paper_reverse_kl_proxy(log_ratio: torch.Tensor) -> torch.Tensor:
-    """Paper proxy: exp(Delta) - 1 - Delta, Delta=log(pi)-log(pi_ref)."""
     return torch.expm1(log_ratio) - log_ratio
 
 
 def _forward_kl_k3(log_ratio: torch.Tensor) -> torch.Tensor:
-    """TRL k3 proxy for KL(pi || pi_ref), sampled under pi."""
     return torch.expm1(-log_ratio) + log_ratio
 
 
@@ -68,7 +58,6 @@ def _validate_inputs(
 
 
 def _global_ratio(local_num: torch.Tensor, local_den: torch.Tensor, reduce_fn) -> float:
-    """Global sum(num)/sum(den), using a scalar mean-reduction on each rank."""
     num = float(local_num.detach().double().item())
     den = float(local_den.detach().double().item())
     if reduce_fn is not None:
@@ -97,7 +86,6 @@ _SAFE_BANNER = [False]  # [safe-restoring-v1]
 
 
 def _asym_cap() -> float:
-    """gamma from env STDO_ASYM_CAP; 0 disables. Must satisfy 0 <= gamma < 1."""
     raw = os.environ.get("STDO_ASYM_CAP", "0").strip() or "0"
     gamma = float(raw)
     if gamma < 0.0 or gamma >= 1.0:
@@ -106,7 +94,6 @@ def _asym_cap() -> float:
 
 
 def _bounded_restoring_surrogate(x, advantages, curvature, config, gamma):
-    """Sign-safe bounded-restoring surrogate (see apply_safe_restoring.py)."""
     if not _SAFE_BANNER[0]:
         _SAFE_BANNER[0] = True
         if os.environ.get("RANK", "0") == "0":
@@ -155,11 +142,6 @@ def _make_surrogate(
 
 # [stdo-patch:core-is-helper]
 def apply_sampling_correction(surrogate, current, sampling_logprobs, mask, lengths, config):
-    """Sequence-level (length-normalised) sampler->learner importance correction.
-
-    r = mean_tokens( logp_learner(current) - logp_sampler ),  w = min(exp(r), cap),
-    keep = |r| < vllm_is_mask.  Heuristic (geometric-mean ratio), not unbiased -> report as ablation.
-    """
     mode = str(getattr(config, "vllm_is_mode", "off")).lower()
     nan = float("nan")
     info = {"stdo_is_w_mean": nan, "stdo_is_keep_frac": nan,
@@ -196,11 +178,6 @@ _ENT_GATE_BANNER = [False]  # [entropy-gate-v1]
 
 
 def _entropy_gate_lambda(config, entropy, update_controller):
-    """Proportional alarm in [0, 1] from EMA of batch entropy.
-
-    Env: STDO_ENT_GATE=1 enables the gate; STDO_ENT_LO, STDO_ENT_HI,
-    STDO_ENT_ALPHA, and STDO_ENT_WARMUP configure its threshold and warmup.
-    """
     if os.environ.get("STDO_ENT_GATE", "0").strip() != "1" or entropy is None:
         return 0.0
 
@@ -248,12 +225,6 @@ def _entropy_gate_lambda(config, entropy, update_controller):
 @torch.no_grad()
 def _token_tail_metrics(delta, cur, ref, mask, lengths, low_p: float = 0.1,
                         big: float = 3.0, small_seq: float = 0.05) -> Dict[str, float]:
-    """Token-level tail diagnostics of delta_t = log pi - log pi_ref (sampled tokens only).
-
-    Tests whether a few low-probability tokens carry the drift while the sequence-mean
-    delta (what the surrogate gate and the KL controller see) stays small.
-    All values are python floats (NaN when undefined). Local-rank batch only.
-    """
     nan = float("nan")
     keys = [
         "tok_abs_mean", "tok_abs_p99", "tok_abs_p999", "tok_abs_max", "tok_sq_mean",
@@ -330,7 +301,6 @@ def stdo_loss_from_trl_tensors(
     entropy=None,
     global_step=None,
 ) -> Tuple[torch.Tensor, Dict[str, float]]:
-    """Compute GRAPO loss, with opt-in probe and rescue for plain SAT."""
     _validate_inputs(
         current_logprobs,
         old_logprobs,
@@ -847,7 +817,6 @@ def stdo_loss_from_trl_tensors(
     return loss, metrics
 
 def gate_response_mean(delta: torch.Tensor, c: float, config) -> float:
-    """Mean normalized gradient-response factor for the active surrogate."""
     family = str(getattr(config, "surrogate_family", "") or "").lower()
     c_tensor = torch.as_tensor(c, dtype=delta.dtype, device=delta.device)
     if family in ALT_GATE_RESPONSE:

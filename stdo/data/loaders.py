@@ -241,20 +241,6 @@ def build_rlhf_dataloader(
     difficulty_level: Optional[int] = None,
     cache_dir: Optional[str] = None,
 ):
-    """
-    DataLoader خام برمی‌گرداند.
-
-    caller باید آن را دقیقاً یک‌بار با:
-
-        accelerator.prepare(dataloader)
-
-    آماده کند.
-
-    این تابع:
-      - Accelerator جدید نمی‌سازد.
-      - sampler توزیع‌شده ایجاد نمی‌کند.
-      - DataLoader را prepare نمی‌کند.
-    """
     if dataset_type == "math":
         dataset = prepare_math_dataset(
             dataset_name=dataset_name or MATH_DATASET,

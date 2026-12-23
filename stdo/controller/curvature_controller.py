@@ -45,7 +45,6 @@ def _clip(x, lo, hi):
 
 
 def _entropy_cfg(config):
-    """Return (enabled, target, clip). Env overrides config."""
     enabled = bool(getattr(config, "use_entropy_ctrl", False))
     if str(os.environ.get("STDO_ENTROPY_CTRL", "")).strip().lower() in {"1", "true", "yes"}:
         enabled = True
@@ -59,7 +58,6 @@ def _entropy_cfg(config):
     return enabled, target, clip
 
 def _entropy_error(entropy, config):
-    """Two-sided entropy error: alarms on both overshoot and collapse."""
     if entropy is None:
         return 0.0
 
@@ -88,12 +86,6 @@ def _entropy_error(entropy, config):
     return _clip(err, 0.0, clip)
 
 def update_curvature(kl_t, u_c, config, signal: float = 1.0, entropy=None):
-    """Modes (config.controller_mode): standard | legacy | safe.
-
-    legacy_compat=True with mode 'standard' is mapped to 'legacy'.
-    With use_entropy_ctrl enabled, the driving error is
-    max(KL error, entropy overshoot error).
-    """
     kl_t = max(0.0, _finite(kl_t, "kl_t"))
     u_c = _finite(u_c, "u_c")
     signal = _clip(_finite(signal, "signal"), 0.0, 1.0)
@@ -252,7 +244,6 @@ def _cv_sigmoid(x):
 
 
 def _cv_detect_base_gate(config):
-    """Probe: does the original controller freeze (hold) or decay at signal=0?"""
     try:
         _, u_probe = _cv_base_update_curvature(float(config.kappa), 1.0, config, 0.0)
         return "hold" if abs(u_probe - 1.0) < 1e-9 else "decay"

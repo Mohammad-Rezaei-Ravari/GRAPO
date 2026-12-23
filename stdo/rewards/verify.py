@@ -6,10 +6,6 @@ from math_verify import parse, verify
 def _safe_parse(
     text: str,
 ) -> Any:
-    """
-    parse امن برای math_verify.
-    در صورت خطا، لیست خالی برمی‌گرداند.
-    """
     try:
         parsed = parse(
             text,
@@ -27,13 +23,6 @@ def verify_answer(
     reward_scale: float = 1.0,
     reward_shift: float = 0.0,
 ) -> float:
-    """
-    Verify mathematical answer using math_verify.
-
-    Returns:
-        reward_scale * correctness + reward_shift,
-        where correctness is 1.0 or 0.0.
-    """
     gold_text = str(gold)
 
     gold_parsed = _safe_parse(gold_text)

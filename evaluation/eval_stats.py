@@ -6,7 +6,6 @@ import numpy as np
 
 
 def pass_at_k(correctness: List[int], k: int) -> float:
-    """Unbiased pass@k estimator (Chen et al., 2021) from n samples with c correct."""
     n = len(correctness)
     c = int(sum(correctness))
     if n == 0 or k <= 0:
@@ -20,7 +19,6 @@ def pass_at_k(correctness: List[int], k: int) -> float:
 
 
 def bootstrap_ci_examples(example_values, n_bootstrap, seed, chunk=200):
-    """95% percentile bootstrap over EXAMPLES."""
     values = np.asarray(example_values, dtype=np.float64)
     n = len(values)
     if n < 2 or n_bootstrap <= 0:
@@ -37,12 +35,6 @@ def bootstrap_ci_examples(example_values, n_bootstrap, seed, chunk=200):
 
 
 def metric_summary(seed_values, example_matrix=None, bootstrap_samples=1000, bootstrap_seed=0):
-    """
-    seed_values:    one scalar per decoding seed.
-    example_matrix: optional array (num_seeds, num_examples); the CI is a bootstrap
-                    over examples of the seed-averaged score.
-    std is the across-seed (decoding randomness) std, NOT a CI.
-    """
     seed_values = np.asarray(seed_values, dtype=np.float64)
     ci = None
     if example_matrix is not None:

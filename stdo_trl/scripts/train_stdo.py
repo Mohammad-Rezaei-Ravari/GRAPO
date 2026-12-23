@@ -156,10 +156,6 @@ def load_tokenizer(args):
 
 
 def load_policy_model(args):
-    """
-    Build the policy on CPU. GRPOTrainer owns device placement,
-    FSDP wrapping and the reference model lifecycle.
-    """
     common = dict(
         low_cpu_mem_usage=True,
         trust_remote_code=args.trust_remote_code,
@@ -397,14 +393,6 @@ def build_training_args(args, stdo_config):
 
 
 def _patch_trl_prepare_fsdp():
-    """
-    TRL wraps the reference model with FSDP via prepare_fsdp(). If the model
-    sits on a different CUDA device than the rank's device (or carries
-    accelerate hooks / hf_device_map), FSDP raises:
-        Inconsistent compute device and `device_id` on rank N
-    Fix: strip hooks and move the model to this rank's device first.
-    Enabled by default; set STDO_PATCH_TRL_FSDP=0 to disable.
-    """
     import trl.trainer.grpo_trainer as grpo_module
 
     original = getattr(grpo_module, "prepare_fsdp", None)

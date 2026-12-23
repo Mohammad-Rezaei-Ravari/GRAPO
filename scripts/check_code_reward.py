@@ -9,7 +9,6 @@ from stdo_trl.data.adapters import load_mbpp_dataset
 
 ds = load_mbpp_dataset(split="train", max_samples=0, seed=42)
 
-# راه‌حل‌های مرجع باید با تست‌های خودشان reward برابر 1 بگیرند
 ok, bad = 0, []
 for row in ds:
     sample = {
@@ -26,7 +25,6 @@ for row in ds:
     else:
         bad.append((row["entry_point"], info.get("status"), (info.get("stderr") or "")[-120:]))
 
-# کنترل منفی: پاسخ‌های اشتباه باید reward صفر بگیرند
 first = ds[0]
 neg_sample = {
     "task_type": "code",

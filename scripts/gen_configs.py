@@ -33,7 +33,6 @@ MBPP_MARKER = ROOT / "ablation_configs" / "MBPP_REWARD_VERIFIED.json"
 
 
 def _mbpp_verified():
-    """True only if check_code_reward.py passed for THIS version of code_verify.py."""
     src = ROOT / "stdo" / "rewards" / "code_verify.py"
     try:
         data = json.loads(MBPP_MARKER.read_text(encoding="utf-8"))
@@ -280,7 +279,7 @@ def build(include_extensions, full_fixed_grid):
     add("grapo_linear", grapo("sat", use_tanh_gate=False, use_log_cosh=False),
         "geometry", "linear", "sat", "P1", "reviewer I", ["I-geometry"],
         ["stdo_core linear branch (unit-tested)"])
-    # geometry controls (reviewer I, A3): SAME controller and c range as SAT, SAME slope at 0
+    # geometry controls: SAME controller and c range as SAT, SAME slope at 0
     # and SAME saturation level A/c; only the shape between the two differs.
     for shape in ("softsign", "arctan"):
         add(f"grapo_{shape}", grapo("sat", use_tanh_gate=False, surrogate_family=shape),
@@ -666,7 +665,6 @@ def print_launch(a):
 
 
 def _write_atomic(path, text):
-    """Readers (running jobs, run_main.sh) never see a half-written or missing config."""
     tmp = path.with_name(path.name + ".tmp")
     tmp.write_text(text, encoding="utf-8")
     os.replace(tmp, path)

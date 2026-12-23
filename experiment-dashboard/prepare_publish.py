@@ -45,7 +45,6 @@ def number(value):
 
 
 def safe_config(value):
-    """Keep scalar settings, excluding paths, credentials and free-form text."""
     if isinstance(value, dict):
         return {
             k: safe_config(v) for k, v in value.items()

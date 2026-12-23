@@ -13,20 +13,6 @@ def compute_reward(
     code_timeout_sec: float = 3.0,
     code_memory_mb: int = 512,
 ) -> Tuple[float, Dict[str, Any]]:
-    """
-    محاسبهٔ reward برای taskهای math و code.
-
-    خروجی diagnostics تا حد ممکن schema یکنواختی دارد:
-      - task_type
-      - passed
-      - reward
-      - timeout
-      - status
-      - code_passed_tests
-      - code_total_tests
-
-    فیلدهای code_* برای taskهای math مقدار صفر می‌گیرند.
-    """
     task_type = sample.get(
         "task_type",
         "math",
