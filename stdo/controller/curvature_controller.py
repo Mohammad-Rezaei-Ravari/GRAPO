@@ -1,12 +1,3 @@
-"""Numerically safe adaptive-curvature controller for STDO.
-
-[full-patch-v2] Adds optional entropy-aware control:
-  - config.use_entropy_ctrl (default False) or env STDO_ENTROPY_CTRL=1
-  - config.entropy_target   (default 0.5)   or env STDO_ENTROPY_TARGET
-  - the controller error becomes max(KL error, entropy overshoot error),
-    so an entropy spike can raise c even while the sequence-mean KL is still
-    below kappa. Default behaviour (entropy off) is unchanged.
-"""
 import math
 import os
 
@@ -208,11 +199,6 @@ class CurvatureController:
 
 
 # ======================================================================
-# [ctrl-variants-v1] Optional controller variants. Defaults leave the
-# original update_curvature byte-for-byte in charge.
-#   STDO_CTRL_GATE      auto | hold | decay      (auto = original behaviour)
-#   STDO_CTRL_ONE_SIDED 0 | 1                    (1 = c=c_min unless KL>kappa)
-# [full-patch-v2] entropy is forwarded to the base update in every branch.
 # ======================================================================
 import os as _cv_os
 import sys as _cv_sys

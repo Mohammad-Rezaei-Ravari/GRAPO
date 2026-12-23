@@ -1,4 +1,3 @@
-# stdo_trl/losses/token_reduction.py
 import os
 
 import torch
